@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "d4257990b6c36aafb26bfb1e5eeb49d1"
+name = "quick-bundle"
+handle = "quick-bundle-1"
+application_url = "https://sets-ordinance-sends-pediatric.trycloudflare.com"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = [
+  "https://sets-ordinance-sends-pediatric.trycloudflare.com/auth/callback",
+  "https://sets-ordinance-sends-pediatric.trycloudflare.com/auth/shopify/callback",
+  "https://sets-ordinance-sends-pediatric.trycloudflare.com/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-10"
+
+[pos]
+embedded = false
+
+[build]
+dev_store_url = "developmentstoreme.myshopify.com"
+automatically_update_urls_on_dev = true
