@@ -1,26 +1,27 @@
 import {
-    Card,
+    // Card,
+    // Layout,
+    // TextContainer,
+    // Image,
+    // Link,
+    // Text,
     Page,
-    Layout,
-    TextContainer,
-    Image,
-    Stack,
-    Link,
-    Text,
+    Button,
 } from "@shopify/polaris";
 import { TitleBar } from "@shopify/app-bridge-react";
 import { useTranslation, Trans } from "react-i18next";
-
-import { trophyImage } from "../assets";
-
-import { ProductsCard } from "../components";
+// import { trophyImage } from "../assets";
+import React from "react";
+// import { ProductsCard } from "../components";
+import img from "../assets/deal.svg";
 
 export default function HomePage() {
     const { t } = useTranslation();
     return (
-        <Page narrowWidth>
-            <TitleBar title="Momin Test title" primaryAction={null} />
-            <Layout>
+        <div className="bg-white max-w-5xl mx-auto">
+            <Page narrowWidth>
+                <TitleBar title={t("HomePage.title")} primaryAction={null} />
+                {/* <Layout>
                 <Layout.Section>
                     <Card sectioned>
                         <Stack
@@ -92,7 +93,17 @@ export default function HomePage() {
                 <Layout.Section>
                     <ProductsCard />
                 </Layout.Section>
-            </Layout>
-        </Page>
+            </Layout> */}
+            </Page>
+            <div className="text-center min-h-[90vh]">
+                <img src={img} className="mx-auto" alt="" />
+                <p className="text-base font-semibold">Your deals will show here</p>
+                <p className="mb-5">
+                    This is where you’ll create bundle deals for different
+                    products and manage them.
+                </p>
+                <Button variant="primary">Create a deal</Button>
+            </div>
+        </div>
     );
 }
