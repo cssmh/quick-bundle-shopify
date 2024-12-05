@@ -14,6 +14,7 @@ import { useTranslation, Trans } from "react-i18next";
 import React from "react";
 // import { ProductsCard } from "../components";
 import img from "../assets/deal.svg";
+import { Link } from "react-router-dom";
 
 export default function HomePage() {
     const { t } = useTranslation();
@@ -97,12 +98,16 @@ export default function HomePage() {
             </Page>
             <div className="text-center min-h-[90vh]">
                 <img src={img} className="mx-auto" alt="" />
-                <p className="text-base font-semibold">Your deals will show here</p>
+                <p className="text-base font-semibold">
+                    Your deals will show here
+                </p>
                 <p className="mb-5">
                     This is where you’ll create bundle deals for different
-                    products and manage them.
+                    products and <br /> manage them.
                 </p>
-                <Button variant="primary">Create a deal</Button>
+                <Link to="/template">
+                    <Button variant="primary">Create a deal</Button>
+                </Link>
             </div>
         </div>
     );
