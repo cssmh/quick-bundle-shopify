@@ -10,12 +10,13 @@ const Template = () => {
     const [selectedThirdPlan, setSelectedThirdPlan] = useState("Single");
     const [selectedFourthPlan, setSelectedFourthPlan] = useState("Single");
     const [selectedFifthPlan, setSelectedFifthPlan] = useState("Single");
+    const [selectedSixPlan, setSelectedSixPlan] = useState("Single");
 
     return (
         <div className="max-w-5xl mx-auto p-5">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                <div className="bg-white p-4">
-                    <div className="space-y-2">
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
                         <div
                             onClick={() => setSelectedPlan("Single")}
                             className={`cursor-pointer border p-2 rounded-md flex items-center justify-between gap-4 ${
@@ -309,23 +310,25 @@ const Template = () => {
                             </div>
                         </div>
                     </div>
-                    <p className="font-semibold text-center mt-6">
-                        Standard with fancy badge
-                    </p>
-                    <div className="mt-2 text-center">
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            onClick={() =>
-                                alert(`Selected Plan: ${selectedPlan}`)
-                            }
-                        >
-                            Choose & Customize
-                        </Button>
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            Standard with fancy badge
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(`Selected Plan: ${selectedPlan}`)
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
                     </div>
                 </div>
-                <div className="bg-white p-4">
-                    <div className="space-y-2">
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
                         <div
                             onClick={() => setSelectedSecondPlan("Single")}
                             className={`cursor-pointer border p-2 rounded-md flex items-center justify-between gap-4 ${
@@ -619,23 +622,27 @@ const Template = () => {
                             </div>
                         </div>
                     </div>
-                    <p className="font-semibold text-center mt-6">
-                        Standard with fancy badge
-                    </p>
-                    <div className="mt-2 text-center">
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            onClick={() =>
-                                alert(`Selected Plan: ${selectedSecondPlan}`)
-                            }
-                        >
-                            Choose & Customize
-                        </Button>
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            Standard with fancy badge
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(
+                                        `Selected Plan: ${selectedSecondPlan}`,
+                                    )
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
                     </div>
                 </div>
-                <div className="bg-white p-4">
-                    <div className="space-y-2">
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
                         <div
                             onClick={() => setSelectedThirdPlan("Single")}
                             className={`cursor-pointer border p-2 rounded-md flex items-center justify-between gap-4 ${
@@ -900,23 +907,25 @@ const Template = () => {
                             </div>
                         </div>
                     </div>
-                    <p className="font-semibold text-center mt-6">
-                        Bundles with images + free gift
-                    </p>
-                    <div className="mt-2 text-center">
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            onClick={() =>
-                                alert(`Selected Plan: ${selectedPlan}`)
-                            }
-                        >
-                            Choose & Customize
-                        </Button>
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            Bundles with images + free gift
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(`Selected Plan: ${selectedPlan}`)
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
                     </div>
                 </div>
-                <div className="bg-white p-4">
-                    <div className="space-y-2">
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
                         <div
                             onClick={() => setSelectedFourthPlan("Single")}
                             className={`cursor-pointer border p-2 rounded-md flex items-center justify-between gap-4 ${
@@ -937,11 +946,11 @@ const Template = () => {
                                     className="radio accent-black"
                                     style={{ transform: "scale(1.5)" }}
                                 />
-                                <h3 className="text-lg py-2 text-gray-900">
+                                <h3 className="text-base py-2 text-gray-900">
                                     Single
                                 </h3>
                             </div>
-                            <span className="text-lg font-bold text-gray-900">
+                            <span className="text-lg text-gray-900">
                                 €20,00
                             </span>
                         </div>
@@ -1032,23 +1041,27 @@ const Template = () => {
                             </div>
                         </div>
                     </div>
-                    <p className="font-semibold text-center mt-6">
-                        Standard with fancy badge
-                    </p>
-                    <div className="mt-2 text-center">
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            onClick={() =>
-                                alert(`Selected Plan: ${selectedFourthPlan}`)
-                            }
-                        >
-                            Choose & Customize
-                        </Button>
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            Minimal
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(
+                                        `Selected Plan: ${selectedFourthPlan}`,
+                                    )
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
                     </div>
                 </div>
-                <div className="bg-white p-4">
-                    <div className="space-y-2">
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
                         <div
                             onClick={() => setSelectedFifthPlan("Single")}
                             className={`cursor-pointer border p-2 rounded-md flex items-center justify-between gap-4 ${
@@ -1125,19 +1138,30 @@ const Template = () => {
                                                     Large
                                                 </option>
                                             </select>
-                                            <select
-                                                name="category"
-                                                id="category"
-                                                className="p-1 border border-gray-300 rounded-md"
-                                            >
-                                                <option value="Black">
-                                                    Black
-                                                </option>
-                                                <option value="Red">Red</option>
-                                                <option value="Blue">
-                                                    Blue
-                                                </option>
-                                            </select>
+                                            <div className="flex border p-1 items-center gap-2">
+                                                <div
+                                                    className="w-5 h-5 bg-black rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect(
+                                                            "Black",
+                                                        )
+                                                    }
+                                                ></div>
+                                                <div
+                                                    className="w-5 h-5 bg-red-500 rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect("Red")
+                                                    }
+                                                ></div>
+                                                <div
+                                                    className="w-5 h-5 bg-blue-500 rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect(
+                                                            "Blue",
+                                                        )
+                                                    }
+                                                ></div>
+                                            </div>
                                         </div>
                                         <div className="flex items-center gap-2 mt-1">
                                             <p>#2</p>
@@ -1156,38 +1180,198 @@ const Template = () => {
                                                     Large
                                                 </option>
                                             </select>
-                                            <select
-                                                name="category"
-                                                id="category"
-                                                className="p-1 border border-gray-300 rounded-md"
-                                            >
-                                                <option value="Black">
-                                                    Black
-                                                </option>
-                                                <option value="Red">Red</option>
-                                                <option value="Blue">
-                                                    Blue
-                                                </option>
-                                            </select>
+                                            <div className="flex border p-1 items-center gap-2">
+                                                <div
+                                                    className="w-5 h-5 bg-black rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect(
+                                                            "Black",
+                                                        )
+                                                    }
+                                                ></div>
+                                                <div
+                                                    className="w-5 h-5 bg-red-500 rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect("Red")
+                                                    }
+                                                ></div>
+                                                <div
+                                                    className="w-5 h-5 bg-blue-500 rounded-full cursor-pointer"
+                                                    onClick={() =>
+                                                        handleColorSelect(
+                                                            "Blue",
+                                                        )
+                                                    }
+                                                ></div>
+                                            </div>
                                         </div>
                                     </div>
                                 )}
                             </div>
                         </div>
                     </div>
-                    <p className="font-semibold text-center mt-6">
-                        Bundles with images + free gift
-                    </p>
-                    <div className="mt-2 text-center">
-                        <Button
-                            variant="primary"
-                            fullWidth
-                            onClick={() =>
-                                alert(`Selected Plan: ${selectedFifthPlan}`)
-                            }
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            Bundles with images + swatches
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(`Selected Plan: ${selectedFifthPlan}`)
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+                <div className="bg-white p-4 flex flex-col">
+                    <div className="space-y-2 flex-grow">
+                        <div
+                            onClick={() => setSelectedSixPlan("Single")}
+                            className={`cursor-pointer border p-2 rounded-xl flex items-center justify-between gap-4 ${
+                                selectedSixPlan === "Single"
+                                    ? "bg-white border-2 border-black"
+                                    : "bg-[#ededed]"
+                            }`}
                         >
-                            Choose & Customize
-                        </Button>
+                            <div className="flex items-center gap-3">
+                                <input
+                                    type="radio"
+                                    name="planc"
+                                    value="Single"
+                                    checked={selectedSixPlan === "Single"}
+                                    onChange={() =>
+                                        setSelectedSixPlan("Single")
+                                    }
+                                    className="radio accent-black"
+                                    style={{ transform: "scale(1.5)" }}
+                                />
+                                <h3 className="text-base py-2 text-gray-900">
+                                    Buy 1, get 1 free
+                                </h3>
+                                <p className="text-[10px] p-[3px] rounded-lg bg-[#d5d5d5]">
+                                    Save -50%
+                                </p>
+                            </div>
+                            <p>
+                                <p className="text-base text-gray-900">
+                                    €35,00
+                                </p>
+                                <p className="line-through text-right">
+                                    €40,00
+                                </p>
+                            </p>
+                        </div>
+                        {/* Duo Plan */}
+                        <div
+                            onClick={() => setSelectedSixPlan("Duo")}
+                            className={`cursor-pointer border p-2 rounded-md ${
+                                selectedSixPlan === "Duo"
+                                    ? "bg-white border-2 border-black"
+                                    : "bg-[#ededed]"
+                            }`}
+                        >
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <input
+                                        type="radio"
+                                        name="planc"
+                                        value="Duo"
+                                        checked={selectedSixPlan === "Duo"}
+                                        onChange={() =>
+                                            setSelectedSixPlan("Duo")
+                                        }
+                                        className="radio accent-black"
+                                        style={{ transform: "scale(1.5)" }}
+                                    />
+                                    <div className="flex-1 flex flex-col">
+                                        <div className="flex items-center gap-1">
+                                            <h3 className="text-base text-gray-900">
+                                                Buy 1, get 1 free
+                                            </h3>
+                                            <p className="text-[10px] p-[3px] rounded-lg bg-[#d5d5d5]">
+                                                Save -15%
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <p className="text-base text-gray-900">
+                                        €35,00
+                                    </p>
+                                    <p className="line-through text-right">
+                                        €40,00
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+                        {/* Trio Plan */}
+                        <div
+                            onClick={() => setSelectedSixPlan("Trio")}
+                            className={`cursor-pointer border p-2 rounded-md ${
+                                selectedSixPlan === "Trio"
+                                    ? "bg-white border-2 border-black"
+                                    : "bg-[#ededed]"
+                            }`}
+                        >
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <input
+                                        type="radio"
+                                        name="planc"
+                                        value="Trio"
+                                        checked={selectedSixPlan === "Trio"}
+                                        onChange={() =>
+                                            setSelectedSixPlan("Trio")
+                                        }
+                                        className="radio accent-black"
+                                        style={{ transform: "scale(1.5)" }}
+                                    />
+                                    <div className="flex-1 flex flex-col">
+                                        <div className="flex items-center gap-1">
+                                            <h3 className="text-base text-gray-900">
+                                                Buy 3, get 6 free
+                                            </h3>
+                                            <p className="text-[10px] p-[3px] rounded-lg bg-[#d5d5d5]">
+                                                Save -67%
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <p className="text-base text-gray-900">
+                                        €45,00
+                                    </p>
+                                    <p className="line-through text-right">
+                                        €60,00
+                                    </p>
+                                </p>
+                            </div>
+                            <p
+                                className={`p-1 rounded-lg ${selectedSixPlan === "Trio" ? "bg-black text-white" : "bg-[#a5a5a5]"}`}
+                            >
+                                + FREE special gift worth €15,00!
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <p className="font-semibold text-center mt-6">
+                            BOGO high volume with free gift
+                        </p>
+                        <div className="mt-2 text-center">
+                            <Button
+                                variant="primary"
+                                fullWidth
+                                onClick={() =>
+                                    alert(`Selected Plan: ${selectedSixPlan}`)
+                                }
+                            >
+                                Choose & Customize
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
