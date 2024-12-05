@@ -1,6 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "bdfa339a6782bc27e872897e4a8219d4"
+client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
 application_url = "https://stuffed-occupational-strengthen-cumulative.trycloudflare.com"
@@ -24,5 +25,6 @@ api_version = "2024-10"
 embedded = false
 
 [build]
+dev_store_url = "testf5363.myshopify.com"
 dev_store_url = "testf5363.myshopify.com"
 automatically_update_urls_on_dev = true

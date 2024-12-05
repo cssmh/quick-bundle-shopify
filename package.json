@@ -11,12 +11,15 @@
     "deploy": "shopify app deploy",
     "info": "shopify app info"
   },
-  "dependencies": {},
   "author": "HP",
   "private": true,
   "workspaces": [
     "extensions/*",
     "web",
     "web/frontend"
-  ]
+  ],
+  "dependencies": {
+    "@shopify/polaris": "^13.9.1",
+    "shopify": "^3.71.1"
+  }
 }
