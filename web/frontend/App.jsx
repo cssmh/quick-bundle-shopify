@@ -8,7 +8,7 @@ import {
   QueryProvider,
   PolarisProvider,
 } from "./components";
-
+import './assets/output.css';
 export default function App() {
   // Any .tsx or .jsx files in /pages will become a route
   // See documentation for <Routes /> for more info

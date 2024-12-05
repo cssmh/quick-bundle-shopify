@@ -23,6 +23,9 @@ export default function HomePage() {
       <Layout>
         <Layout.Section>
           <Card sectioned>
+            <div className="py-10 text-center">
+              <p>Test</p>
+            </div>
             <Stack
               wrap={false}
               spacing="extraTight"
