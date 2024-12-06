@@ -1,4 +1,6 @@
-import { RangeSlider } from "@shopify/polaris";
+import {
+    RangeSlider,
+} from "@shopify/polaris";
 import React, { useState } from "react";
 import { CiSettings } from "react-icons/ci";
 import { MdOutlineFileCopy } from "react-icons/md";
@@ -590,6 +592,173 @@ const Customize = () => {
                             <RiDeleteBin6Line />
                         </span>
                     </button>
+                    {isExpandedOne && (
+                        <div className="mt-3">
+                            <form className="grid grid-cols-6 gap-3">
+                                <div className="col-span-2">
+                                    <label
+                                        htmlFor="quantity"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Quantity
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="quantity"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                        placeholder="1"
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <label
+                                        htmlFor="title"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Title
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="title"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                        placeholder="Single"
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <label
+                                        htmlFor="subtitle"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Subtitle
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="subtitle"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                        placeholder="Enter subtitle"
+                                    />
+                                </div>
+
+                                {/* Price Option */}
+                                <div className="col-span-3">
+                                    <label
+                                        htmlFor="price"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Price Option
+                                    </label>
+                                    <select
+                                        id="price"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                    >
+                                        <option>Select price</option>
+                                        <option>
+                                            Discount % (e.g. 25% off)
+                                        </option>
+                                        <option>
+                                            Discount PKR % (e.g. PKR10 off)
+                                        </option>
+                                        <option>
+                                            Specific % (e.g. 25% off)
+                                        </option>
+                                    </select>
+                                </div>
+                                <div className="col-span-3">
+                                    <label
+                                        htmlFor="price"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Discount per item
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="subtitle"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                        placeholder="%"
+                                    />
+                                </div>
+                                <div className="col-span-3">
+                                    <label
+                                        htmlFor="badge-text"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Badge Text
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="badge-text"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                    />
+                                </div>
+                                <div className="col-span-3">
+                                    <label
+                                        htmlFor="badge-style"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Badge Style
+                                    </label>
+                                    <select
+                                        id="badge-style"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                    >
+                                        <option>Select style</option>
+                                        <option>Simple</option>
+                                        <option>Most Popular</option>
+                                    </select>
+                                </div>
+                                <div className="col-span-3">
+                                    <label
+                                        htmlFor="label"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Label
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="label"
+                                        className="mt-1 p-1 block w-full border border-gray-600 rounded-lg"
+                                        placeholder="Enter label"
+                                    />
+                                </div>
+                                <div className="col-span-3 flex items-center space-x-2 mt-5">
+                                    <input
+                                        type="checkbox"
+                                        id="selected-by-default"
+                                        className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                    />
+                                    <label
+                                        htmlFor="selected-by-default"
+                                        className="text-sm font-medium text-gray-700"
+                                    >
+                                        Selected by Default
+                                    </label>
+                                </div>
+                                <div className="col-span-6 flex items-center space-x-2">
+                                    <input
+                                        type="checkbox"
+                                        id="show-variants"
+                                        className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                    />
+                                    <label
+                                        htmlFor="show-variants"
+                                        className="text-sm font-medium text-gray-700"
+                                    >
+                                        Show Product Variants Selection
+                                    </label>
+                                </div>
+                            </form>
+                            <div className="w-full flex gap-4 mt-4">
+                                <button className="flex items-center gap-1 justify-center w-1/2 font-semibold border px-4 py-1 rounded-lg">
+                                    <MdOutlineFileCopy /> Add Image
+                                </button>
+                                <button className="flex items-center gap-1 justify-center w-1/2 font-semibold border px-4 py-1 rounded-lg">
+                                    <RiListSettingsLine /> Add free gift
+                                </button>
+                                <button className="flex items-center gap-1 justify-center w-1/2 font-semibold border px-4 py-1 rounded-lg">
+                                    <RiListSettingsLine /> Add upsell
+                                </button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
             <div className="w-full md:w-1/2 bg-white shadow-lg rounded-lg p-6">
