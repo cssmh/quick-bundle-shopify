@@ -138,11 +138,10 @@ const Customize = () => {
                     {["Single", "Duo", "Trio"].map((plan, index) => (
                         <div
                             key={index}
-                            className={`p-4 border rounded-lg cursor-pointer ${
-                                selectedPlan === plan
+                            className={`p-4 border rounded-lg cursor-pointer ${selectedPlan === plan
                                     ? "bg-white border-2 border-black"
                                     : "bg-[#ededed]"
-                            }`}
+                                }`}
                             onClick={() => setSelectedPlan(plan)}
                         >
                             <div className="flex justify-between items-center">
@@ -189,8 +188,8 @@ const Customize = () => {
                                         {plan === "Single"
                                             ? "Rs.205.40"
                                             : plan === "Duo"
-                                              ? "Rs.349.18"
-                                              : "Rs.462.15"}
+                                                ? "Rs.349.18"
+                                                : "Rs.462.15"}
                                     </p>
                                     {plan !== "Single" && (
                                         <p className="text-sm line-through text-gray-500">

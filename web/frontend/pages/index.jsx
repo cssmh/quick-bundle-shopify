@@ -10,9 +10,7 @@ import {
 } from "@shopify/polaris";
 import { TitleBar } from "@shopify/app-bridge-react";
 import { useTranslation, Trans } from "react-i18next";
-// import { trophyImage } from "../assets";
 import React from "react";
-// import { ProductsCard } from "../components";
 import img from "../assets/deal.svg";
 import { Link } from "react-router-dom";
 
