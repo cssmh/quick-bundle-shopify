@@ -25,8 +25,20 @@ export default function App() {
                         <NavigationMenu
                             navigationLinks={[
                                 {
-                                    label: t("NavigationMenu.pageName"),
-                                    destination: "/pagename",
+                                    label: t("Analytics"),
+                                    destination: "/analytics",
+                                },
+                                {
+                                    label: t("Customize"),
+                                    destination: "/customize",
+                                },
+                                {
+                                    label: t("Template"),
+                                    destination: "/template",
+                                },
+                                {
+                                    label: t("Empty State"),
+                                    destination: "/empty",
                                 },
                             ]}
                         />
