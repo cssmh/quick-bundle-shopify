@@ -3,7 +3,7 @@
 client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
-application_url = "https://biotechnology-video-simultaneously-festivals.trycloudflare.com"
+application_url = "https://alignment-included-eden-effects.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -12,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://biotechnology-video-simultaneously-festivals.trycloudflare.com/auth/callback",
-  "https://biotechnology-video-simultaneously-festivals.trycloudflare.com/auth/shopify/callback",
-  "https://biotechnology-video-simultaneously-festivals.trycloudflare.com/api/auth/callback"
+  "https://alignment-included-eden-effects.trycloudflare.com/auth/callback",
+  "https://alignment-included-eden-effects.trycloudflare.com/auth/shopify/callback",
+  "https://alignment-included-eden-effects.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]

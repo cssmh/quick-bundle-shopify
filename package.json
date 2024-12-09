@@ -20,6 +20,7 @@
   ],
   "dependencies": {
     "@shopify/polaris": "^13.9.1",
+    "react-icons": "^5.4.0",
     "shopify": "^3.71.1"
   }
 }
