@@ -1,11 +1,4 @@
-import {
-    Button,
-    RangeSlider,
-    Modal,
-    TextField,
-    Checkbox,
-    Card,
-} from "@shopify/polaris";
+import { Button, RangeSlider } from "@shopify/polaris";
 import React, { useState } from "react";
 import check from "../assets/check.png";
 import { CiSettings, CiShoppingTag } from "react-icons/ci";
@@ -91,30 +84,32 @@ const Customize = () => {
         setColorBoxes(newColorBoxes);
         setSelectedColor(null);
     };
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState("");
-    const [selectedProducts, setSelectedProducts] = useState({});
 
-    const products = [
-        { id: "1", name: "Product 1" },
-        { id: "2", name: "Product 2" },
-        { id: "3", name: "Product 3" },
-    ];
+    // try {
+    //     // Open the product picker
+    //     const selected = await shopify.resourcePicker({
+    //         type: 'product',
+    //         action: 'select', // 'select' or 'add' based on your use case
+    //     });
 
-    const handleToggleModal = () => {
-        setIsModalOpen((prev) => !prev);
-    };
+    //     if (selected && selected.length > 0) {
+    //         // Extract the details of the first selected product
+    //         const product = selected[0];
+    //         const { images, id, variants, title, handle } = product;
 
-    const handleSearchChange = (value) => {
-        setSearchQuery(value);
-    };
-
-    const handleCheckboxChange = (id) => {
-        setSelectedProducts((prev) => ({
-            ...prev,
-            [id]: !prev[id],
-        }));
-    };
+    //         setFormState((prevFormState) => ({
+    //             ...prevFormState,
+    //             productId: id,
+    //             productVariantId: variants?.[0]?.id || null,
+    //             productTitle: title,
+    //             productHandle: handle,
+    //             productAlt: images?.[0]?.altText || '',
+    //             productImage: images?.[0]?.originalSrc || '',
+    //         }));
+    //     }
+    // } catch (error) {
+    //     console.error("Error while selecting product:", error);
+    // }
 
     return (
         <div className="pb-5">
@@ -193,84 +188,9 @@ const Customize = () => {
                                         ))}
                                     </div>
                                     <div className="border-b pb-4 mt-3">
-                                        <Button
-                                            fullWidth
-                                            variant="primary"
-                                            onClick={handleToggleModal}
-                                        >
+                                        <Button fullWidth variant="primary">
                                             Select products
                                         </Button>
-                                        <Modal
-                                            open={isModalOpen}
-                                            onClose={handleToggleModal}
-                                            title="Select Products"
-                                            primaryAction={{
-                                                content: "Confirm",
-                                                onAction: () => {
-                                                    console.log(
-                                                        "Selected Products:",
-                                                        selectedProducts,
-                                                    );
-                                                    handleToggleModal();
-                                                },
-                                            }}
-                                            secondaryActions={[
-                                                {
-                                                    content: "Cancel",
-                                                    onAction: handleToggleModal,
-                                                },
-                                            ]}
-                                        >
-                                            <Modal.Section>
-                                                <div className="mb-4">
-                                                    <TextField
-                                                        label="Search products"
-                                                        value={searchQuery}
-                                                        onChange={
-                                                            handleSearchChange
-                                                        }
-                                                        placeholder="Type product name"
-                                                    />
-                                                </div>
-                                                <Card>
-                                                    <div>
-                                                        {products
-                                                            .filter((product) =>
-                                                                product.name
-                                                                    .toLowerCase()
-                                                                    .includes(
-                                                                        searchQuery.toLowerCase(),
-                                                                    ),
-                                                            )
-                                                            .map((product) => (
-                                                                <div
-                                                                    key={
-                                                                        product.id
-                                                                    }
-                                                                    className="flex items-center justify-between p-2 border-b last:border-0"
-                                                                >
-                                                                    <Checkbox
-                                                                        label={
-                                                                            product.name
-                                                                        }
-                                                                        checked={
-                                                                            !!selectedProducts[
-                                                                                product
-                                                                                    .id
-                                                                            ]
-                                                                        }
-                                                                        onChange={() =>
-                                                                            handleCheckboxChange(
-                                                                                product.id,
-                                                                            )
-                                                                        }
-                                                                    />
-                                                                </div>
-                                                            ))}
-                                                    </div>
-                                                </Card>
-                                            </Modal.Section>
-                                        </Modal>
                                     </div>
                                 </div>
                                 <div className="space-y-3 border-b pb-4 mt-2">
