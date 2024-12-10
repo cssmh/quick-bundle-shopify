@@ -91,8 +91,10 @@ const Customize = () => {
     const handleProductPicker = async (visibilityOption) => {
         try {
             let pickerType = "product";
+            let preselected = selectedProducts;
             if (visibilityOption === "Products in selected collections") {
                 pickerType = "collection";
+                preselected = selectedCollections
             }
 
             const selectedItems = await window.shopify.resourcePicker({
@@ -102,6 +104,7 @@ const Customize = () => {
                 filter: {
                     variants: false,
                 },
+                selectionIds:preselected 
             });
 
             if (selectedItems) {
