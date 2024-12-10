@@ -3,7 +3,7 @@
 client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
-application_url = "https://vc-editorial-arena-empirical.trycloudflare.com"
+application_url = "https://welcome-cambridge-benz-effectiveness.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -12,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://vc-editorial-arena-empirical.trycloudflare.com/auth/callback",
-  "https://vc-editorial-arena-empirical.trycloudflare.com/auth/shopify/callback",
-  "https://vc-editorial-arena-empirical.trycloudflare.com/api/auth/callback"
+  "https://welcome-cambridge-benz-effectiveness.trycloudflare.com/auth/callback",
+  "https://welcome-cambridge-benz-effectiveness.trycloudflare.com/auth/shopify/callback",
+  "https://welcome-cambridge-benz-effectiveness.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]
