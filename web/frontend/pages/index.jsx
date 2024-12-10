@@ -183,7 +183,9 @@ export default function HomePage() {
                     <div>
                         <div className="flex justify-between items-center my-5">
                             <h1 className="font-bold text-xl">Bundle deals</h1>
-                            <Button variant="primary">Add new deals</Button>
+                            <Link to="/template">
+                                <Button variant="primary">Add new deals</Button>
+                            </Link>
                         </div>
                         <div className="bg-white shadow-md rounded-xl">
                             <div className="flex flex-col">
