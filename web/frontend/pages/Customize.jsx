@@ -1,4 +1,4 @@
-import { Button, RangeSlider } from "@shopify/polaris";
+import { Button, RangeSlider, ColorPicker } from "@shopify/polaris";
 import React, { useState } from "react";
 import check from "../assets/check.png";
 import { CiSettings, CiShoppingTag } from "react-icons/ci";
@@ -44,6 +44,24 @@ const Customize = () => {
         setIsExpandedThird((prev) => !prev);
     };
 
+    const [color, setColor] = useState({
+        hue: 120,
+        brightness: 1,
+        saturation: 1,
+    });
+
+    const handleColorBoxClick = (index) => {
+        setSelectedColor(index);
+    };
+
+    const handleColorChange = (newColor) => {
+        setColor(newColor);
+        const updatedColor = `hsl(${newColor.hue}, ${newColor.saturation * 100}%, ${newColor.brightness * 100}%)`;
+        const updatedColorBoxes = [...colorBoxes];
+        updatedColorBoxes[selectedColor] = updatedColor;
+        setColorBoxes(updatedColorBoxes);
+    };
+
     const colorOptions = [
         "Cards background",
         "Selected background",
@@ -66,24 +84,6 @@ const Customize = () => {
         "Upsell selected background",
         "Upsell selected text",
     ];
-
-    const handleColorBoxClick = (index) => {
-        setSelectedColor(index);
-    };
-
-    const handleColorChange = (e, index) => {
-        const newColorBoxes = [...colorBoxes];
-        newColorBoxes[index] = e.target.value;
-        setColorBoxes(newColorBoxes);
-        setSelectedColor(null);
-    };
-
-    const handleColorCodeChange = (e, index) => {
-        const newColorBoxes = [...colorBoxes];
-        newColorBoxes[index] = e.target.value;
-        setColorBoxes(newColorBoxes);
-        setSelectedColor(null);
-    };
 
     const [selectedProducts, setSelectedProducts] = useState([]);
     const [selectedCollections, setSelectedCollections] = useState([]);
@@ -363,39 +363,20 @@ const Customize = () => {
                                                 <span className="text-sm text-gray-700">
                                                     {label}
                                                 </span>
+
                                                 {selectedColor === index && (
                                                     <div className="absolute top-full left-0 right-0 z-10">
                                                         <div className="bg-white p-4 border rounded-md shadow-lg">
-                                                            <input
-                                                                type="color"
-                                                                value={
-                                                                    colorBoxes[
-                                                                        index
-                                                                    ]
-                                                                }
-                                                                onChange={(e) =>
+                                                            <ColorPicker
+                                                                onChange={(
+                                                                    newColor,
+                                                                ) =>
                                                                     handleColorChange(
-                                                                        e,
+                                                                        newColor,
                                                                         index,
                                                                     )
                                                                 }
-                                                                className="w-full h-10 rounded-md"
-                                                            />
-                                                            <input
-                                                                type="text"
-                                                                value={
-                                                                    colorBoxes[
-                                                                        index
-                                                                    ]
-                                                                }
-                                                                onChange={(e) =>
-                                                                    handleColorCodeChange(
-                                                                        e,
-                                                                        index,
-                                                                    )
-                                                                }
-                                                                placeholder="Enter color code"
-                                                                className="mt-2 w-full p-2 border rounded-md"
+                                                                color={color}
                                                             />
                                                         </div>
                                                     </div>
