@@ -3,8 +3,7 @@
 client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
-application_url = "https://caring-coaches-beverage-indicators.trycloudflare.com"
-
+application_url = "https://medicines-were-corruption-optimize.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -13,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://caring-coaches-beverage-indicators.trycloudflare.com/auth/callback",
-  "https://caring-coaches-beverage-indicators.trycloudflare.com/auth/shopify/callback",
-  "https://caring-coaches-beverage-indicators.trycloudflare.com/api/auth/callback"
+  "https://medicines-were-corruption-optimize.trycloudflare.com/auth/callback",
+  "https://medicines-were-corruption-optimize.trycloudflare.com/auth/shopify/callback",
+  "https://medicines-were-corruption-optimize.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]
