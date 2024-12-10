@@ -85,31 +85,9 @@ const Customize = () => {
         setSelectedColor(null);
     };
 
-    // try {
-    //     // Open the product picker
-    //     const selected = await shopify.resourcePicker({
-    //         type: 'product',
-    //         action: 'select', // 'select' or 'add' based on your use case
-    //     });
-
-    //     if (selected && selected.length > 0) {
-    //         // Extract the details of the first selected product
-    //         const product = selected[0];
-    //         const { images, id, variants, title, handle } = product;
-
-    //         setFormState((prevFormState) => ({
-    //             ...prevFormState,
-    //             productId: id,
-    //             productVariantId: variants?.[0]?.id || null,
-    //             productTitle: title,
-    //             productHandle: handle,
-    //             productAlt: images?.[0]?.altText || '',
-    //             productImage: images?.[0]?.originalSrc || '',
-    //         }));
-    //     }
-    // } catch (error) {
-    //     console.error("Error while selecting product:", error);
-    // }
+    const handleProduct = async () => {
+        const selected = await shopify.resourcePicker({ type: "product" });
+    };
 
     return (
         <div className="pb-5">
@@ -188,7 +166,11 @@ const Customize = () => {
                                         ))}
                                     </div>
                                     <div className="border-b pb-4 mt-3">
-                                        <Button fullWidth variant="primary">
+                                        <Button
+                                            onClick={handleProduct}
+                                            fullWidth
+                                            variant="primary"
+                                        >
                                             Select products
                                         </Button>
                                     </div>
