@@ -50,6 +50,8 @@ const Customize = () => {
         saturation: 1,
     });
 
+    const [opacity, setOpacity] = useState(1);
+
     const handleColorBoxClick = (index) => {
         setSelectedColor(index);
     };
@@ -57,6 +59,23 @@ const Customize = () => {
     const handleColorChange = (newColor) => {
         setColor(newColor);
         const updatedColor = `hsl(${newColor.hue}, ${newColor.saturation * 100}%, ${newColor.brightness * 100}%)`;
+        const updatedColorBoxes = [...colorBoxes];
+        updatedColorBoxes[selectedColor] = updatedColor;
+        setColorBoxes(updatedColorBoxes);
+    };
+
+    const handleColorCodeChange = (e) => {
+        const newColor = e.target.value;
+        const updatedColorBoxes = [...colorBoxes];
+        updatedColorBoxes[selectedColor] = newColor;
+        setColorBoxes(updatedColorBoxes);
+    };
+
+    const handleOpacityChange = (e) => {
+        const newOpacity = e.target.value;
+        setOpacity(newOpacity);
+
+        const updatedColor = `hsla(${color.hue}, ${color.saturation * 100}%, ${color.brightness * 100}%, ${newOpacity})`;
         const updatedColorBoxes = [...colorBoxes];
         updatedColorBoxes[selectedColor] = updatedColor;
         setColorBoxes(updatedColorBoxes);
@@ -363,21 +382,67 @@ const Customize = () => {
                                                 <span className="text-sm text-gray-700">
                                                     {label}
                                                 </span>
-
                                                 {selectedColor === index && (
                                                     <div className="absolute top-full left-0 right-0 z-10">
                                                         <div className="bg-white p-4 border rounded-md shadow-lg">
                                                             <ColorPicker
-                                                                onChange={(
-                                                                    newColor,
-                                                                ) =>
-                                                                    handleColorChange(
-                                                                        newColor,
-                                                                        index,
-                                                                    )
+                                                                onChange={
+                                                                    handleColorChange
                                                                 }
                                                                 color={color}
                                                             />
+                                                            <div className="mt-4 space-y-4">
+                                                                <div className="flex space-x-4">
+                                                                    <div className="flex-1">
+                                                                        <input
+                                                                            type="text"
+                                                                            id="colorCode"
+                                                                            value={
+                                                                                colorBoxes[
+                                                                                    selectedColor
+                                                                                ]
+                                                                            }
+                                                                            onChange={
+                                                                                handleColorCodeChange
+                                                                            }
+                                                                            className="mt-1 p-2 w-full border rounded-md"
+                                                                        />
+                                                                    </div>
+                                                                    <div className="flex-1">
+                                                                        <label
+                                                                            htmlFor="opacitySlider"
+                                                                            className="block text-sm font-medium text-gray-700"
+                                                                        >
+                                                                            Opacity
+                                                                            (%)
+                                                                        </label>
+                                                                        <div className="flex items-center space-x-2">
+                                                                            <input
+                                                                                type="range"
+                                                                                id="opacitySlider"
+                                                                                min="0"
+                                                                                max="100"
+                                                                                value={
+                                                                                    opacity *
+                                                                                    100
+                                                                                }
+                                                                                onChange={
+                                                                                    handleOpacityChange
+                                                                                }
+                                                                                className="w-full"
+                                                                            />
+                                                                            <span className="text-sm">
+                                                                                {Math.round(
+                                                                                    opacity *
+                                                                                        100,
+                                                                                )}
+
+                                                                                %
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 )}
