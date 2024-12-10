@@ -4,6 +4,7 @@ client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
 application_url = "https://caring-coaches-beverage-indicators.trycloudflare.com"
+
 embedded = true
 
 [access_scopes]
