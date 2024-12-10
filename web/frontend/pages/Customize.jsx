@@ -85,16 +85,45 @@ const Customize = () => {
         setSelectedColor(null);
     };
 
-    const handleProduct = async () => {
-        console.log(window.shopify.resourcePicker)
-        const products = await window.shopify.resourcePicker({
-            type: "product",
-            action: "select",
-            multiple: true,
-            filter: {
-                variants: false,
-            },
-        });
+    const [selectedProducts, setSelectedProducts] = useState([]);
+    const [selectedCollections, setSelectedCollections] = useState([]);
+
+    const handleProductPicker = async (visibilityOption) => {
+        try {
+            let pickerType = "product";
+            if (visibilityOption === "Products in selected collections") {
+                pickerType = "collection";
+            }
+
+            const selectedItems = await window.shopify.resourcePicker({
+                type: pickerType,
+                action: "select",
+                multiple: true,
+                filter: {
+                    variants: false,
+                },
+            });
+
+            if (selectedItems) {
+                if (pickerType === "product") {
+                    const products = selectedItems.map((item) => ({
+                        id: item.id,
+                        title: item.title,
+                        handle: item.handle,
+                        image: item.images[0]?.originalSrc,
+                    }));
+                    setSelectedProducts(products);
+                } else if (pickerType === "collection") {
+                    const collections = selectedItems.map((item) => ({
+                        id: item.id,
+                        title: item.title,
+                    }));
+                    setSelectedCollections(collections);
+                }
+            }
+        } catch (error) {
+            console.error("Error selecting items:", error);
+        }
     };
 
     return (
@@ -173,15 +202,25 @@ const Customize = () => {
                                             </label>
                                         ))}
                                     </div>
-                                    <div className="border-b pb-4 mt-3">
-                                        <Button
-                                            onClick={handleProduct}
-                                            fullWidth
-                                            variant="primary"
-                                        >
-                                            Select products
-                                        </Button>
-                                    </div>
+                                    {visibility !== "All products" && (
+                                        <div className="border-b pb-4 mt-3">
+                                            <Button
+                                                onClick={() =>
+                                                    handleProductPicker(
+                                                        visibility,
+                                                    )
+                                                }
+                                                fullWidth
+                                                variant="primary"
+                                            >
+                                                {visibility.includes(
+                                                    "collections",
+                                                )
+                                                    ? "Select collections"
+                                                    : "Select products"}
+                                            </Button>
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="space-y-3 border-b pb-4 mt-2">
                                     <label className="block text-sm font-bold text-gray-600">
@@ -331,7 +370,7 @@ const Customize = () => {
                                                                 type="color"
                                                                 value={
                                                                     colorBoxes[
-                                                                    index
+                                                                        index
                                                                     ]
                                                                 }
                                                                 onChange={(e) =>
@@ -346,7 +385,7 @@ const Customize = () => {
                                                                 type="text"
                                                                 value={
                                                                     colorBoxes[
-                                                                    index
+                                                                        index
                                                                     ]
                                                                 }
                                                                 onChange={(e) =>
@@ -1205,10 +1244,11 @@ const Customize = () => {
                             {["Single", "Duo", "Trio"].map((plan, index) => (
                                 <div
                                     key={index}
-                                    className={`p-4 border rounded-lg cursor-pointer ${selectedPlan === plan
-                                        ? "bg-white border-2 border-black"
-                                        : "bg-[#ededed]"
-                                        }`}
+                                    className={`p-4 border rounded-lg cursor-pointer ${
+                                        selectedPlan === plan
+                                            ? "bg-white border-2 border-black"
+                                            : "bg-[#ededed]"
+                                    }`}
                                     onClick={() => setSelectedPlan(plan)}
                                 >
                                     <div className="flex justify-between items-center">
@@ -1259,8 +1299,8 @@ const Customize = () => {
                                                 {plan === "Single"
                                                     ? "Rs.205.40"
                                                     : plan === "Duo"
-                                                        ? "Rs.349.18"
-                                                        : "Rs.462.15"}
+                                                      ? "Rs.349.18"
+                                                      : "Rs.462.15"}
                                             </p>
                                             {plan !== "Single" && (
                                                 <p className="text-sm line-through text-gray-500">
