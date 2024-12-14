@@ -1,5 +1,5 @@
 import { Button, RangeSlider, ColorPicker } from "@shopify/polaris";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import check from "../assets/check.png";
 import { CiSettings, CiShoppingTag } from "react-icons/ci";
 import { MdOutlineFileCopy } from "react-icons/md";
@@ -22,6 +22,13 @@ const Customize = () => {
     const [selectedPlan, setSelectedPlan] = useState("Single");
     const [visibility, setVisibility] = useState("All products");
     const [selectedColor, setSelectedColor] = useState(null);
+    const [blockTitle, setBlockTitle] = useState("BUNDLE & SAVE");
+
+    const handleInputChange = (value) => {
+        setBlockTitle(value);
+    };
+
+    const colorPickerRef = useRef(null);
     const [colorBoxes, setColorBoxes] = useState(
         Array.from({ length: 20 }, () =>
             Math.random() > 0.5 ? "#000000" : "#ffffff",
@@ -80,6 +87,21 @@ const Customize = () => {
         updatedColorBoxes[selectedColor] = updatedColor;
         setColorBoxes(updatedColorBoxes);
     };
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (
+                colorPickerRef.current &&
+                !colorPickerRef.current.contains(event.target)
+            ) {
+                setSelectedColor(null);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
 
     const colorOptions = [
         "Cards background",
@@ -171,7 +193,7 @@ const Customize = () => {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="Bundle"
+                                        defaultValue="Bundle"
                                         className="w-full p-[6px] border border-gray-800 rounded-lg"
                                     />
                                 </div>
@@ -181,7 +203,10 @@ const Customize = () => {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="BUNDLE & SAVE"
+                                        defaultValue="BUNDLE & SAVE"
+                                        onChange={(e) =>
+                                            handleInputChange(e.target.value)
+                                        }
                                         className="w-full p-[6px] border border-gray-800 rounded-lg"
                                     />
                                 </div>
@@ -383,7 +408,10 @@ const Customize = () => {
                                                     {label}
                                                 </span>
                                                 {selectedColor === index && (
-                                                    <div className="absolute top-full left-0 right-0 z-10">
+                                                    <div
+                                                        ref={colorPickerRef}
+                                                        className="absolute top-full left-0 right-0 z-10"
+                                                    >
                                                         <div className="bg-white p-4 border rounded-md shadow-lg">
                                                             <ColorPicker
                                                                 onChange={
@@ -1282,7 +1310,7 @@ const Customize = () => {
                         <div className="flex mt-2 items-center">
                             <div className="flex-grow border-t-2 border-gray-400"></div>
                             <span className="mx-4 font-bold text-sm">
-                                BUNDLE & SAVE
+                                {blockTitle}
                             </span>
                             <div className="flex-grow border-t-2 border-gray-400"></div>
                         </div>
