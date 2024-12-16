@@ -1,5 +1,5 @@
 import { Button, RangeSlider, ColorPicker } from "@shopify/polaris";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import check from "../assets/check.png";
 import { CiSettings, CiShoppingTag } from "react-icons/ci";
 import { MdOutlineFileCopy } from "react-icons/md";
@@ -22,11 +22,35 @@ const Customize = () => {
     const [selectedPlan, setSelectedPlan] = useState("Single");
     const [visibility, setVisibility] = useState("All products");
     const [selectedColor, setSelectedColor] = useState(null);
-    const [colorBoxes, setColorBoxes] = useState(
-        Array.from({ length: 20 }, () =>
-            Math.random() > 0.5 ? "#000000" : "#ffffff",
-        ),
-    );
+    const [blockTitle, setBlockTitle] = useState("BUNDLE & SAVE");
+
+    const handleInputChange = (value) => {
+        setBlockTitle(value);
+    };
+
+    const colorPickerRef = useRef(null);
+    const [colorBoxes, setColorBoxes] = useState([
+        "#ededed",
+        "#ffffff",
+        "#000000",
+        "#000000",
+        "#000000",
+        "#555555",
+        "#000000",
+        "#555555",
+        "#e5e5e5",
+        "#000000",
+        "#000000",
+        "#ffffff",
+        "#b2b2b2",
+        "#000000",
+        "#000000",
+        "#ffffff",
+        "#b2b6ba",
+        "#000000",
+        "#b2b6ba",
+        "#000000",
+    ]);
 
     const toggleExpand = () => {
         setIsExpanded((prev) => !prev);
@@ -81,6 +105,21 @@ const Customize = () => {
         setColorBoxes(updatedColorBoxes);
     };
 
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (
+                colorPickerRef.current &&
+                !colorPickerRef.current.contains(event.target)
+            ) {
+                setSelectedColor(null);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
     const colorOptions = [
         "Cards background",
         "Selected background",
@@ -113,7 +152,7 @@ const Customize = () => {
             let preselected = selectedProducts;
             if (visibilityOption === "Products in selected collections") {
                 pickerType = "collection";
-                preselected = selectedCollections
+                preselected = selectedCollections;
             }
 
             const selectedItems = await window.shopify.resourcePicker({
@@ -123,7 +162,7 @@ const Customize = () => {
                 filter: {
                     variants: false,
                 },
-                selectionIds:preselected 
+                selectionIds: preselected,
             });
 
             if (selectedItems) {
@@ -174,7 +213,7 @@ const Customize = () => {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="Bundle"
+                                        defaultValue="Bundle"
                                         className="w-full p-[6px] border border-gray-800 rounded-lg"
                                     />
                                 </div>
@@ -184,7 +223,10 @@ const Customize = () => {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="BUNDLE & SAVE"
+                                        defaultValue="BUNDLE & SAVE"
+                                        onChange={(e) =>
+                                            handleInputChange(e.target.value)
+                                        }
                                         className="w-full p-[6px] border border-gray-800 rounded-lg"
                                     />
                                 </div>
@@ -386,7 +428,10 @@ const Customize = () => {
                                                     {label}
                                                 </span>
                                                 {selectedColor === index && (
-                                                    <div className="absolute top-full left-0 right-0 z-10">
+                                                    <div
+                                                        ref={colorPickerRef}
+                                                        className="absolute top-full left-0 right-0 z-10"
+                                                    >
                                                         <div className="bg-white p-4 border rounded-md shadow-lg">
                                                             <ColorPicker
                                                                 onChange={
@@ -1240,6 +1285,7 @@ const Customize = () => {
                 </div>
                 <div className="w-full md:w-1/2">
                     <div className="bg-white shadow-md rounded-lg p-6">
+                        {/* Header Section */}
                         <div className="flex justify-between">
                             <div className="flex items-center gap-1">
                                 <h2 className="text-base font-bold text-gray-800">
@@ -1252,11 +1298,26 @@ const Customize = () => {
                             </button>
                         </div>
                         <div className="flex mt-2 items-center">
-                            <div className="flex-grow border-t-2 border-gray-400"></div>
-                            <span className="mx-4 font-bold text-sm">
-                                BUNDLE & SAVE
+                            <div
+                                style={{
+                                    borderColor: colorBoxes[2],
+                                }}
+                                className="flex-grow border-t-2"
+                            ></div>
+                            <span
+                                className="mx-4 font-bold text-sm"
+                                style={{
+                                    color: colorBoxes[3],
+                                }}
+                            >
+                                {blockTitle}
                             </span>
-                            <div className="flex-grow border-t-2 border-gray-400"></div>
+                            <div
+                                style={{
+                                    borderColor: colorBoxes[2],
+                                }}
+                                className="flex-grow border-t-2"
+                            ></div>
                         </div>
                         <div className="p-4 space-y-4">
                             {["Single", "Duo", "Trio"].map((plan, index) => (
@@ -1268,6 +1329,13 @@ const Customize = () => {
                                             : "bg-[#ededed]"
                                     }`}
                                     onClick={() => setSelectedPlan(plan)}
+                                    style={{
+                                        borderColor: colorBoxes[2],
+                                        backgroundColor:
+                                            selectedPlan === plan
+                                                ? colorBoxes[1]
+                                                : "transparent",
+                                    }}
                                 >
                                     <div className="flex justify-between items-center">
                                         <div>
@@ -1287,33 +1355,67 @@ const Customize = () => {
                                                         transform: "scale(1.5)",
                                                     }}
                                                 />
-                                                <h3 className="text-xl font-bold">
+                                                <h3
+                                                    style={{
+                                                        color: colorBoxes[4],
+                                                    }}
+                                                    className="text-xl font-bold"
+                                                >
                                                     {plan}
                                                 </h3>
                                             </div>
                                             {plan === "Duo" && (
                                                 <div>
-                                                    <p className="text-sm">
+                                                    <p
+                                                        style={{
+                                                            backgroundColor:
+                                                                colorBoxes[8],
+                                                            color: colorBoxes[9],
+                                                        }}
+                                                        className="text-sm"
+                                                    >
                                                         FREE SHIPPING
                                                     </p>
-                                                    <p className="text-sm">
+                                                    <p
+                                                        style={{
+                                                            color: colorBoxes[5],
+                                                        }}
+                                                        className="text-sm"
+                                                    >
                                                         You save 15%
                                                     </p>
                                                 </div>
                                             )}
                                             {plan === "Trio" && (
                                                 <div>
-                                                    <p className="text-sm">
+                                                    <p
+                                                        style={{
+                                                            backgroundColor:
+                                                                colorBoxes[8],
+                                                            color: colorBoxes[9],
+                                                        }}
+                                                        className="text-sm"
+                                                    >
                                                         FREE SHIPPING
                                                     </p>
-                                                    <p className="text-sm">
+                                                    <p
+                                                        style={{
+                                                            color: colorBoxes[5],
+                                                        }}
+                                                        className="text-sm"
+                                                    >
                                                         You save 15%
                                                     </p>
                                                 </div>
                                             )}
                                         </div>
                                         <div className="text-right">
-                                            <p className="text-lg font-bold">
+                                            <p
+                                                style={{
+                                                    color: colorBoxes[6],
+                                                }}
+                                                className="text-lg font-bold"
+                                            >
                                                 {plan === "Single"
                                                     ? "Rs.205.40"
                                                     : plan === "Duo"
@@ -1321,7 +1423,12 @@ const Customize = () => {
                                                       : "Rs.462.15"}
                                             </p>
                                             {plan !== "Single" && (
-                                                <p className="text-sm line-through text-gray-500">
+                                                <p
+                                                    style={{
+                                                        color: colorBoxes[7],
+                                                    }}
+                                                    className="text-sm line-through text-gray-500"
+                                                >
                                                     {plan === "Duo"
                                                         ? "Rs.410.80"
                                                         : "Rs.616.20"}
