@@ -22,6 +22,8 @@ const Customize = () => {
     const [selectedPlan, setSelectedPlan] = useState("Single");
     const [visibility, setVisibility] = useState("All products");
     const [selectedColor, setSelectedColor] = useState(null);
+    const [cornerRadius,setCornerRadius] = useState(32);
+    const [spacing,setSpacing] = useState(32);
     const [colorBoxes, setColorBoxes] = useState(
         Array.from({ length: 20 }, () =>
             Math.random() > 0.5 ? "#000000" : "#ffffff",
@@ -325,7 +327,7 @@ const Customize = () => {
                                     </div>
                                 </div>
                                 <div className="border-b pb-4">
-                                    <h3 className="font-bold text-gray-700">
+                                    <h3 className="font-bold text-gray-700 mt-3">
                                         Cart
                                     </h3>
                                     <label className="flex items-center space-x-2 mt-2">
@@ -340,28 +342,30 @@ const Customize = () => {
                                     </label>
                                 </div>
                                 <div className="border-b pb-4">
-                                    <h3 className="mb-2 font-bold text-gray-700">
+                                    <h3 className="mb-2 font-bold text-gray-700 mt-3">
                                         Style
                                     </h3>
                                     <div className="flex w-full justify-center gap-4">
                                         <p className="w-1/2">
                                             <RangeSlider
                                                 label="Corner radius"
-                                                value="32"
+                                                value={cornerRadius}
                                                 output
+                                                onChange={(value)=>setCornerRadius(value)}
                                             />
                                         </p>
                                         <p className="w-1/2">
                                             <RangeSlider
                                                 label="Spacing"
-                                                value="32"
+                                                value={spacing}
                                                 output
+                                                onChange={(value)=>setSpacing(value)}
                                             />
                                         </p>
                                     </div>
                                 </div>
                                 <div className="border-b pb-4">
-                                    <h3 className="mb-4 font-bold text-gray-700">
+                                    <h3 className="mb-4 font-bold text-gray-700 mt-3">
                                         Colors
                                     </h3>
                                     <div className="grid grid-cols-2 gap-4">
@@ -423,7 +427,7 @@ const Customize = () => {
                                     </div>
                                 </div>
                                 <div className="border-b pb-4">
-                                    <h3 className="mb-2 font-bold text-gray-700">
+                                    <h3 className="mb-2 font-bold text-gray-700 mt-3">
                                         Typography
                                     </h3>
                                     <div className="grid grid-cols-2 gap-3">

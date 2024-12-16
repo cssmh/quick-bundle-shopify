@@ -1,9 +1,9 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "bdfa339a6782bc27e872897e4a8219d4"
+client_id = "d4257990b6c36aafb26bfb1e5eeb49d1"
 name = "quick-bundle"
-handle = "quick-bundle-2"
-application_url = "https://medicines-were-corruption-optimize.trycloudflare.com"
+handle = "quick-bundle-1"
+application_url = "https://oklahoma-approx-tend-gratuit.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -12,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://medicines-were-corruption-optimize.trycloudflare.com/auth/callback",
-  "https://medicines-were-corruption-optimize.trycloudflare.com/auth/shopify/callback",
-  "https://medicines-were-corruption-optimize.trycloudflare.com/api/auth/callback"
+  "https://oklahoma-approx-tend-gratuit.trycloudflare.com/auth/callback",
+  "https://oklahoma-approx-tend-gratuit.trycloudflare.com/auth/shopify/callback",
+  "https://oklahoma-approx-tend-gratuit.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]
@@ -24,5 +24,5 @@ api_version = "2024-10"
 embedded = false
 
 [build]
-dev_store_url = "testf5363.myshopify.com"
 automatically_update_urls_on_dev = true
+dev_store_url = "developmentstoreme.myshopify.com"
