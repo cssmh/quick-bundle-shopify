@@ -438,6 +438,7 @@ const Customize = () => {
                                                                     handleColorChange
                                                                 }
                                                                 color={color}
+                                                                allowAlpha
                                                             />
                                                             <div className="mt-4 space-y-4">
                                                                 <div className="flex space-x-4">
@@ -456,39 +457,7 @@ const Customize = () => {
                                                                             className="mt-1 p-2 w-full border rounded-md"
                                                                         />
                                                                     </div>
-                                                                    <div className="flex-1">
-                                                                        <label
-                                                                            htmlFor="opacitySlider"
-                                                                            className="block text-sm font-medium text-gray-700"
-                                                                        >
-                                                                            Opacity
-                                                                            (%)
-                                                                        </label>
-                                                                        <div className="flex items-center space-x-2">
-                                                                            <input
-                                                                                type="range"
-                                                                                id="opacitySlider"
-                                                                                min="0"
-                                                                                max="100"
-                                                                                value={
-                                                                                    opacity *
-                                                                                    100
-                                                                                }
-                                                                                onChange={
-                                                                                    handleOpacityChange
-                                                                                }
-                                                                                className="w-full"
-                                                                            />
-                                                                            <span className="text-sm">
-                                                                                {Math.round(
-                                                                                    opacity *
-                                                                                        100,
-                                                                                )}
-
-                                                                                %
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
+                                                                    
                                                                 </div>
                                                             </div>
                                                         </div>
