@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class CollectionSpecificProduct extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'collection_id',
+    ];
 }

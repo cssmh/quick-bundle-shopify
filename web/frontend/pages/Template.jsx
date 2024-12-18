@@ -374,13 +374,10 @@ const Template = () => {
                                 Standard with fancy badge
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=fancy-badge">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(`Selected Plan: ${selectedPlan}`)
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>
@@ -685,15 +682,10 @@ const Template = () => {
                                 Standard with fancy badge
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=compact">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedSecondPlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -969,13 +961,10 @@ const Template = () => {
                                 Bundles with images + free gift
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=image-with-free-gift">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(`Selected Plan: ${selectedPlan}`)
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1102,15 +1091,10 @@ const Template = () => {
                                 Minimal
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=minimal">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedFourthPlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1271,15 +1255,10 @@ const Template = () => {
                                 Bundles with images + swatches
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=images-and-swatches">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedFifthPlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1419,15 +1398,10 @@ const Template = () => {
                                 BOGO high volume with free gift
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=bogo-with-free-gift">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedSixPlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1467,15 +1441,10 @@ const Template = () => {
                                 Minimal high volume quantity breaks
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=grid">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedSevenPlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1527,15 +1496,10 @@ const Template = () => {
                         <div>
                             <p className="font-semibold text-center mt-6">Plain</p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=plain">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedNinePlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}
@@ -1662,15 +1626,10 @@ const Template = () => {
                                 Horizontal layout
                             </p>
                             <div className="mt-2 text-center">
-                                <Link to="/customize">
+                                <Link to="/customize?template=horizontal">
                                     <Button
                                         variant="primary"
                                         fullWidth
-                                        onClick={() =>
-                                            alert(
-                                                `Selected Plan: ${selectedNinePlan}`,
-                                            )
-                                        }
                                     >
                                         Choose & Customize
                                     </Button>{" "}

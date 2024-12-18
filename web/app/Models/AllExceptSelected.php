@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class AllExceptSelected extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'product_id',
+    ];
 }

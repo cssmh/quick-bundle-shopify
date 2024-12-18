@@ -3,7 +3,7 @@
 client_id = "d4257990b6c36aafb26bfb1e5eeb49d1"
 name = "quick-bundle"
 handle = "quick-bundle-1"
-application_url = "https://fiber-responsible-incorporate-collection.trycloudflare.com"
+application_url = "https://distribution-hobby-candidates-idaho.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -12,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://fiber-responsible-incorporate-collection.trycloudflare.com/auth/callback",
-  "https://fiber-responsible-incorporate-collection.trycloudflare.com/auth/shopify/callback",
-  "https://fiber-responsible-incorporate-collection.trycloudflare.com/api/auth/callback"
+  "https://distribution-hobby-candidates-idaho.trycloudflare.com/auth/callback",
+  "https://distribution-hobby-candidates-idaho.trycloudflare.com/auth/shopify/callback",
+  "https://distribution-hobby-candidates-idaho.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]

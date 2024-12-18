@@ -12,6 +12,22 @@ use App\Models\BundleBlocks;
 class Bundle extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'name',
+        'status',
+        'heading',
+        'visibility_type',
+        'start_date',
+        'end_date',
+        'show_variant_option',
+        'show_prices_per_item',
+        'show_both_prices',
+        'show_compare_at_price',
+        'price_rounding',
+        'skip_checkout',
+        'design_id',
+        'shop_handle',
+    ];
 
     public function shop()
     {
