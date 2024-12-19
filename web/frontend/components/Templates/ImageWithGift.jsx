@@ -4,7 +4,7 @@ import img1 from "../../assets/shirt.png";
 import img2 from "../../assets/shirt2.png";
 import img3 from "../../assets/shirt3.png";
 
-const ImageFreeGift = ({ selectedThirdPlan, setSelectedThirdPlan }) => {
+const ImageWithGift = ({ selectedThirdPlan, setSelectedThirdPlan }) => {
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -234,4 +234,4 @@ const ImageFreeGift = ({ selectedThirdPlan, setSelectedThirdPlan }) => {
     );
 };
 
-export default ImageFreeGift;
+export default ImageWithGift;

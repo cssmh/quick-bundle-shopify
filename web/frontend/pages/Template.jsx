@@ -1,11 +1,8 @@
-import { Button, Page } from "@shopify/polaris";
+import { Page } from "@shopify/polaris";
 import React, { useState } from "react";
-import img1 from "../assets/shirt.png";
-import img2 from "../assets/shirt2.png";
-import { Link } from "react-router-dom";
 import FancyBadge from "../components/Templates/FancyBadge";
 import Compact from "../components/Templates/Compact";
-import ImageFreeGift from "../components/Templates/ImageFreeGift";
+import ImageWithGift from "../components/Templates/ImageWithGift";
 import Minimal from "../components/Templates/Minimal";
 import ImagesSwatches from "../components/Templates/ImagesSwatches";
 import BogoWithGift from "../components/Templates/BogoWithGift";
@@ -40,7 +37,7 @@ const Template = () => {
                         selectedSecondPlan={selectedSecondPlan}
                         setSelectedSecondPlan={setSelectedSecondPlan}
                     />
-                    <ImageFreeGift
+                    <ImageWithGift
                         selectedThirdPlan={selectedThirdPlan}
                         setSelectedThirdPlan={setSelectedThirdPlan}
                     />
