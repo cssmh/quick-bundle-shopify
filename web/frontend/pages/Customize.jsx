@@ -26,7 +26,7 @@ import HorizontalTemplate from "../components/CustomizeTemplates/HorizontalTempl
 const Customize = () => {
     const [searchParams] = useSearchParams();
     const templateName = searchParams.get("template");
-    
+
     const [isExpanded, setIsExpanded] = useState(true);
     const [isExpandedOne, setIsExpandedOne] = useState(true);
     const [isExpandedTwo, setIsExpandedTwo] = useState(true);
@@ -284,6 +284,37 @@ const Customize = () => {
                 );
         }
     };
+    const [isSticky, setIsSticky] = useState(false);
+    const sidebarRef = useRef(null);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const sidebar = sidebarRef.current;
+
+            if (sidebar) {
+                const rect = sidebar.getBoundingClientRect();
+                const sidebarHeight = rect.height;
+                const viewportHeight = window.innerHeight;
+
+                if (rect.top <= 20) {
+                    if (
+                        window.scrollY + viewportHeight >=
+                        sidebarHeight + rect.top
+                    ) {
+                        setIsSticky(true);
+                    } else {
+                        setIsSticky(false);
+                    }
+                } else {
+                    setIsSticky(false);
+                }
+            }
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
 
     return (
         <div className="pb-5">
@@ -1380,7 +1411,22 @@ const Customize = () => {
                         </Button>
                     </div>
                 </div>
-                <div className="w-full md:w-1/2">
+                <div
+                    ref={sidebarRef}
+                    className={`w-full md:w-1/2 space-y-4 transition-all ease-in-out duration-300`}
+                    style={{
+                        position: isSticky ? "sticky" : "relative",
+                        top: isSticky ? "0" : "auto",
+                        zIndex: 100,
+                        alignSelf: "flex-start",
+                        right: isSticky ? "0" : "auto",
+                        overflowY: "scroll",
+                        height: "100vh",
+                        transition: "top 0.3s ease-in-out",
+                        msOverflowStyle: "none",
+                        scrollbarWidth: "none",
+                    }}
+                >
                     {renderTemplate()}
                     <div className="bg-white shadow-md rounded-lg p-4 mt-4">
                         <h1 className="text-base font-semibold mb-2">

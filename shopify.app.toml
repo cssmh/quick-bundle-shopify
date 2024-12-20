@@ -3,7 +3,7 @@
 client_id = "bdfa339a6782bc27e872897e4a8219d4"
 name = "quick-bundle"
 handle = "quick-bundle-2"
-application_url = "https://hood-dam-preparing-formation.trycloudflare.com"
+application_url = "https://until-member-satin-lights.trycloudflare.com"
 embedded = true
 
 [access_scopes]
@@ -12,9 +12,9 @@ scopes = "write_products"
 
 [auth]
 redirect_urls = [
-  "https://hood-dam-preparing-formation.trycloudflare.com/auth/callback",
-  "https://hood-dam-preparing-formation.trycloudflare.com/auth/shopify/callback",
-  "https://hood-dam-preparing-formation.trycloudflare.com/api/auth/callback"
+  "https://until-member-satin-lights.trycloudflare.com/auth/callback",
+  "https://until-member-satin-lights.trycloudflare.com/auth/shopify/callback",
+  "https://until-member-satin-lights.trycloudflare.com/api/auth/callback"
 ]
 
 [webhooks]
