@@ -2,6 +2,14 @@ import { Button } from "@shopify/polaris";
 import { Link } from "react-router-dom";
 
 const Horizontal = ({ selectedNinePlan, setSelectedNinePlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedNinePlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -123,10 +131,16 @@ const Horizontal = ({ selectedNinePlan, setSelectedNinePlan }) => {
                     Horizontal layout
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=horizontal">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=horizontal",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
-                        </Button>{" "}
+                        </Button>
                     </Link>
                 </div>
             </div>

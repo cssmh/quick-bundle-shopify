@@ -12,7 +12,7 @@ import {
     FaStar,
 } from "react-icons/fa";
 import { TbCircleDashedPercentage } from "react-icons/tb";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import FancyBadgeTemplate from "../components/CustomizeTemplates/FancyBadgeTemplate";
 import CompactTemplate from "../components/CustomizeTemplates/CompactTemplate";
 import ImageWithFreeGiftTemplate from "../components/CustomizeTemplates/ImageWithFreeGiftTemplate";
@@ -24,7 +24,9 @@ import PlainTemplate from "../components/CustomizeTemplates/PlainTemplate";
 import HorizontalTemplate from "../components/CustomizeTemplates/HorizontalTemplate";
 
 const Customize = () => {
+    const { state } = useLocation();
     const [searchParams] = useSearchParams();
+    console.log("fake data", state);
     const templateName = searchParams.get("template");
 
     const [isExpanded, setIsExpanded] = useState(true);

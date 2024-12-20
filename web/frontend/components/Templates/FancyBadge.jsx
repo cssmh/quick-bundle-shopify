@@ -2,6 +2,14 @@ import { Button } from "@shopify/polaris";
 import { Link } from "react-router-dom";
 
 const FancyBadge = ({ selectedPlan, setSelectedPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -249,7 +257,13 @@ const FancyBadge = ({ selectedPlan, setSelectedPlan }) => {
                     Standard with fancy badge
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=fancy-badge">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=fancy-badge",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>

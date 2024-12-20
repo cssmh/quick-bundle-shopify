@@ -46,6 +46,14 @@ const plans2 = [
 ];
 
 const Plain = ({ visibility, setVisibility }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        visibility,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="grid grid-cols-1 gap-1 flex-grow">
@@ -89,10 +97,16 @@ const Plain = ({ visibility, setVisibility }) => {
             <div>
                 <p className="font-semibold text-center mt-6">Plain</p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=plain">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=plain",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
-                        </Button>{" "}
+                        </Button>
                     </Link>
                 </div>
             </div>

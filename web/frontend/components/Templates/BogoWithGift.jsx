@@ -2,6 +2,14 @@ import { Button } from "@shopify/polaris";
 import { Link } from "react-router-dom";
 
 const BogoWithGift = ({ selectedSixPlan, setSelectedSixPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedSixPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -120,10 +128,16 @@ const BogoWithGift = ({ selectedSixPlan, setSelectedSixPlan }) => {
                     BOGO high volume with free gift
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=bogo-with-free-gift">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=bogo-with-free-gift",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
-                        </Button>{" "}
+                        </Button>
                     </Link>
                 </div>
             </div>

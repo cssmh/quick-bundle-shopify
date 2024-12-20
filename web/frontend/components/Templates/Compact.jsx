@@ -2,6 +2,14 @@ import { Button } from "@shopify/polaris";
 import { Link } from "react-router-dom";
 
 const Compact = ({ selectedSecondPlan, setSelectedSecondPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedSecondPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -243,7 +251,13 @@ const Compact = ({ selectedSecondPlan, setSelectedSecondPlan }) => {
                     Standard with fancy badge
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=compact">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=compact",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>{" "}

@@ -4,6 +4,14 @@ import img1 from "../../assets/shirt.png";
 import img2 from "../../assets/shirt2.png";
 
 const ImagesSwatches = ({ selectedFifthPlan, setSelectedFifthPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedFifthPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -138,7 +146,13 @@ const ImagesSwatches = ({ selectedFifthPlan, setSelectedFifthPlan }) => {
                     Bundles with images + swatches
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=images-and-swatches">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=images-and-swatches",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>{" "}

@@ -2,6 +2,14 @@ import { Button } from "@shopify/polaris";
 import { Link } from "react-router-dom";
 
 const Minimal = ({ selectedFourthPlan, setSelectedFourthPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedFourthPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -105,7 +113,13 @@ const Minimal = ({ selectedFourthPlan, setSelectedFourthPlan }) => {
             <div>
                 <p className="font-semibold text-center mt-6">Minimal</p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=minimal">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=minimal",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>{" "}

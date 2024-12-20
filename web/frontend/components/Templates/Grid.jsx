@@ -11,6 +11,14 @@ import { Link } from "react-router-dom";
  ];
 
 const Grid = ({ selectedSevenPlan, setSelectedSevenPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedSevenPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="grid grid-cols-2 gap-2 flex-grow">
@@ -43,7 +51,13 @@ const Grid = ({ selectedSevenPlan, setSelectedSevenPlan }) => {
                     Minimal high volume quantity breaks
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=grid">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=grid",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>{" "}

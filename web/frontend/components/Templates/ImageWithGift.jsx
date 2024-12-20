@@ -5,6 +5,14 @@ import img2 from "../../assets/shirt2.png";
 import img3 from "../../assets/shirt3.png";
 
 const ImageWithGift = ({ selectedThirdPlan, setSelectedThirdPlan }) => {
+    const fakeData = {
+        plans: [
+            { name: "Single", price: 20 },
+            { name: "Duo", price: 35, discount: "15%" },
+            { name: "Trio", price: 45, discount: "25%" },
+        ],
+        selectedThirdPlan,
+    };
     return (
         <div className="bg-white p-4 flex flex-col">
             <div className="space-y-2 flex-grow">
@@ -223,7 +231,13 @@ const ImageWithGift = ({ selectedThirdPlan, setSelectedThirdPlan }) => {
                     Bundles with images + free gift
                 </p>
                 <div className="mt-2 text-center">
-                    <Link to="/customize?template=image-with-free-gift">
+                    <Link
+                        to={{
+                            pathname: "/customize",
+                            search: "?template=image-with-free-gift",
+                        }}
+                        state={fakeData}
+                    >
                         <Button variant="primary" fullWidth>
                             Choose & Customize
                         </Button>{" "}
